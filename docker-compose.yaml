@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  xiaozhi:
+    # 使用当前目录下的 Dockerfile 构建镜像
+    build: .
+    # 把容器的 8501 端口映射到本机的 8501，这样就能用浏览器访问
+    ports:
+      - "8501:8501"
+    # 把环境变量 OPENAI_API_KEY 传进去（请先在宿主机上设置好）
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    # 把配置文件和日志挂载出来，方便修改和查看
+    volumes:
+      - ./config.yaml:/app/config.yaml
+      - ./agent.log:/app/agent.log
